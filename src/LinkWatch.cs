@@ -606,7 +606,7 @@ class MainForm : Form {
         UpdateHealth();
         picCable.Invalidate();
         string t = usb.Connected ? usb.Speed : "Quest not connected by cable";
-        lblConn.Text = "Link: " + t;
+        lblConn.Text = "Link: " + t + (usb.AtDeviceMax ? " · maximum for " + usb.Device : "");
         lblConn.ForeColor = t.StartsWith("USB 3") ? Color.LimeGreen : Regex.IsMatch(t, "USB [12]") ? Color.Orange : Color.Gray;
     }
 

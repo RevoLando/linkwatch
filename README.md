@@ -106,7 +106,7 @@ If your Link image is blurry, stutters or drops, check the cable before anything
 
 - **OVRService watchdog**: checks the Quest Link service on an interval you choose, tray icon turns red and a notification pops up if it stops.
 - **One-click Re-Start**: restarts OVRService (with a warning, because it drops the live Link connection).
-- **Cable diagram**: PC on the left, headset on the right, the cable in between, coloured by speed. Shows the PC-side connector (USB-A / USB-C), any hub in between, and the negotiated speed: USB 2.0, USB 3 Gen 1 (5 Gbps), Gen 2 (10 Gbps). If the headset could do USB 3 but the link fell back to USB 2, it tells you to check the cable or port.
+- **Cable diagram**: PC on the left, headset on the right, the cable in between, coloured by speed. Shows the PC-side connector (USB-A / USB-C), any hub in between, and the negotiated speed: USB 2.0, USB 3 Gen 1 (5 Gbps), Gen 2 (10 Gbps). If the headset could do USB 3 but the link fell back to USB 2, it tells you to check the cable or port. When the link already runs at the headset's own maximum (5 Gbps on Quest, Quest 2 and Quest 3), it says so: a faster cable or port, fiber included, will not raise it.
 - **Real USB data rate**: live graph of the bytes actually sent to and received from the headset. Only the headset's own transfers are counted; other USB devices never leak into the numbers.
 - **Cable alert**: if the link comes up at USB 2.0 although the headset supports USB 3, the tray icon turns orange and you get one notification.
 - **Wi-Fi graph (optional)**: received / sent on your network adapter, useful for Air Link.

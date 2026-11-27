@@ -14,6 +14,11 @@ public class UsbLink {
     // where the device sits, for matching it in the USB trace: root hub instance id + port numbers from the root hub down
     public string RootHubId; public int[] Ports = new int[0];
     public string Where { get { return RootHubId + ":" + string.Join(".", Ports); } }
+    // Headsets whose own USB-C port tops out at USB 3 Gen 1 (5 Gbps). Windows does not report a device's maximum,
+    // so this is a fixed list; only models whose port is known for sure are on it. Unknown models get no note.
+    static readonly string[] Gen1Models = { "Quest", "Quest 2", "Quest 3" };
+    // true when the link already runs at the fastest speed the headset can do: a better cable or port will not help
+    public bool AtDeviceMax { get { return Connected && Speed.StartsWith("USB 3") && Array.IndexOf(Gen1Models, Device) >= 0; } }
 }
 
 public static class UsbInfo {
