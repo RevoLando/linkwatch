@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in LinkWatch does not work or shows wrong values
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. A few details make a report much easier to act on.
+        LinkWatch is a beta and has been tested mostly on Windows 11 with a Meta Quest 3.
+  - type: input
+    id: version
+    attributes:
+      label: LinkWatch version
+      description: Shown in the About window (for example 1.0.0 beta 2).
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: headset
+    attributes:
+      label: Headset
+      options:
+        - Quest 3
+        - Quest 3S
+        - Quest 2
+        - Quest Pro
+        - Quest 1
+        - Rift S / other
+    validations:
+      required: true
+  - type: input
+    id: cable
+    attributes:
+      label: Cable and PC port
+      description: Cable brand/model and where it is plugged in (USB-A / USB-C, rear or front, hub or not).
+  - type: dropdown
+    id: admin
+    attributes:
+      label: Running in administrator mode?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If it only happens after replugging, a restart or a Link update, please say so.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots of the LinkWatch window help. The log file is in %APPDATA%\LinkWatch.
