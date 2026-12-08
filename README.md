@@ -7,7 +7,7 @@
 <p align="center">
   <b>Is your Quest Link cable really giving you USB 3? Find out in one glance.</b><br>
   The Quest Link diagnostic tool for Windows: cable speed, real data rate, history, and a one-click service fix.<br>
-  One 70&nbsp;KB exe. No installer, no drivers, no runtime, no third-party code.
+  One exe under 100&nbsp;KB. No installer, no drivers, no runtime, no third-party code.
 </p>
 
 <p align="center">
@@ -61,7 +61,7 @@ Link dropped during last night's session? The **history** view keeps minute-by-m
 <td valign="top">
 
 ### 🪶 Tiny and dependency-free
-**70 KB**, a single exe. No installer, no .NET runtime download, no ADB, no kernel driver, no telemetry. Built with the compiler that ships inside Windows; you can rebuild it in seconds.
+**Under 100 KB**, a single exe. No installer, no .NET runtime download, no ADB, no kernel driver, no telemetry. Built with the compiler that ships inside Windows; you can rebuild it in seconds.
 
 </td>
 <td valign="top">
@@ -112,7 +112,7 @@ If your Link image is blurry, stutters or drops, check the cable before anything
 - **Wi-Fi graph (optional)**: received / sent on your network adapter, useful for Air Link.
 - **History**: one-minute averages and 1-second peaks, plus an event log (service stopped / started, headset plugged / unplugged, link speed changed, restarts), shown on a 1 h / 24 h / 7 d / 30 d graph with event markers. Kept for 30 days by default, adjustable.
 - **Admin mode without nagging**: asks for administrator rights **once**, then starts elevated from a Windows scheduled task, at logon and from the exe, with no further prompts.
-- **Small and self-contained**: a single exe of about 70 KB, built with the C# compiler that ships with Windows. No installer, no runtime to download, no telemetry.
+- **Small and self-contained**: a single exe of about 90 KB, built with the C# compiler that ships with Windows. No installer, no runtime to download, no telemetry.
 
 <p align="center">
   <img src="docs/history.png" alt="History window" width="762">
