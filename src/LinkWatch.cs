@@ -348,7 +348,7 @@ class MainForm : Form {
         { "out", Color.LimeGreen }, { "in", Color.MediumOrchid }, { "rx", Color.DeepSkyBlue }, { "tx", Color.Orange } };
     readonly Icon iconGreen = Dot(Color.LimeGreen), iconRed = Dot(Color.Red), iconYellow = Dot(Color.Gold);
 
-    Label lblStatus, lblTime, lblUsbRate, lblConn, lblNetRate;
+    Label lblStatus, lblTime, lblUsbRate, lblConn, lblPower, lblNetRate;
     Button btnWifi, btnRestart, btnSettings, btnHistory;
     UsbLink lastLink; int tick; DateTime lastCleanup = DateTime.Today;
     DateTime lastTraceStart = DateTime.MinValue; long lostSeen; bool cableWarned;
@@ -440,7 +440,7 @@ class MainForm : Form {
         btnSettings = B("\u2699", 452, 43); btnSettings.Font = new Font("Segoe UI Symbol", 14f);
 
         Label t;
-        secUsb = Section("USB cable (Quest Link)", 62, 288, out t);
+        secUsb = Section("USB cable (Quest Link)", 62, 310, out t);
         // same wording and places as the Wi-Fi box, seen from the PC: Received (from Quest) | Sent (to Quest)
         Legend(secUsb, "Received", colors["in"], 300, "<", null);
         Legend(secUsb, "Sent", colors["out"], 412, null, ">");
@@ -450,10 +450,13 @@ class MainForm : Form {
         graphUsb = Graph(secUsb, new[] { "out", "in" }, 104, 130);
         lblUsbRate = L("", 8, 240, 475, 20);
         lblConn = L("", 8, 262, 475, 20); lblConn.ForeColor = Color.Gray;
-        secUsb.Controls.Add(lblUsbRate); secUsb.Controls.Add(lblConn);
+        // USB-A ports give 0.9 A at most (USB 3), often less. Windows does not report the real charging current,
+        // so this is a hint from the port type, not a measurement.
+        lblPower = L("", 8, 284, 475, 20); lblPower.ForeColor = Color.Gray;
+        secUsb.Controls.Add(lblUsbRate); secUsb.Controls.Add(lblConn); secUsb.Controls.Add(lblPower);
 
         Label netTitle;
-        secNet = Section("Network", 358, 182, out netTitle);
+        secNet = Section("Network", 380, 182, out netTitle);
         Legend(secNet, "Received", colors["rx"], 300, "<", null);
         Legend(secNet, "Sent", colors["tx"], 412, null, ">");
         graphNet = Graph(secNet, new[] { "rx", "tx" }, 30, 120);
@@ -518,7 +521,7 @@ class MainForm : Form {
     void SetWifi(bool on) {
         cfg.Wifi = on; secNet.Visible = on;
         btnWifi.BackColor = on ? Color.LightGreen : BtnOff; btnWifi.ForeColor = on ? Color.Black : Color.Gainsboro;
-        ClientSize = new Size(507, on ? 548 : 358);
+        ClientSize = new Size(507, on ? 570 : 380);
     }
 
     static IEnumerable<NetworkInterface> Adapters() {
@@ -608,6 +611,7 @@ class MainForm : Form {
         string t = usb.Connected ? usb.Speed : "Quest not connected by cable";
         lblConn.Text = "Link: " + t + (usb.AtDeviceMax ? " · maximum for " + usb.Device : "");
         lblConn.ForeColor = t.StartsWith("USB 3") ? Color.LimeGreen : Regex.IsMatch(t, "USB [12]") ? Color.Orange : Color.Gray;
+        lblPower.Text = usb.Connected && usb.PcPort == "USB-A" ? "USB-A port: charges at 0.9 A or less, battery may drain in long sessions" : "";
     }
 
     // ---------- rates ----------
